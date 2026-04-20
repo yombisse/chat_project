@@ -31,13 +31,13 @@ int main(int argc, char *argv[]) {
 
     while (1) {
         clear_buffer(buffer, sizeof(buffer));
-        printf("Moi : ");
+        printf("Moi 👤 : ");
         if (fgets(buffer, sizeof(buffer), stdin) == NULL) {
             perror("EOF (Ctrl+D)");
             break;
         }
         if (strcmp(buffer, "/quit\n") == 0) {
-            printf("[Server]: You will be terminated\n");
+            printf("[Server 🖥️ ]: Vous serez déconnecté(e)\n");
             break;
         }
         int sent = send(sock, buffer, strlen(buffer), 0);
@@ -49,9 +49,9 @@ int main(int argc, char *argv[]) {
         if (safe_recv(sock, buffer, sizeof(buffer), 0) == -1) {
             break;
         }
-        printf("server: %s", buffer);
+        printf("server 🖥️ : %s", buffer);
     }
-    printf("Connection terminnée,Au revoir!\n");
+    printf("Connection terminnée,Au revoir 👋!\n");
     safe_close(&sock);
     return 0;
 }

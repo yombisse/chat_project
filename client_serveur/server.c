@@ -52,7 +52,7 @@ int main(int argc, char *argv[])
         safe_close(&server_socket);
         exit(EXIT_FAILURE);
     }
-    printf("Connexion etablie avec succès!\n");
+    printf("🟢🟢🟢 Connexion etablie avec succès \n");
 
     while (1) {
         clear_buffer(buffer, sizeof(buffer));
@@ -61,7 +61,7 @@ int main(int argc, char *argv[])
             break;
         }
         if (strncmp(buffer, "/quit", 5) == 0) {
-            printf("[Server]: Vous serez déconnecté(e)\n");
+            printf("[Server 🖥️ ]: Vous serez déconnecté(e)\n");
             break;
         }
         printf("Message recu du client: %s", buffer);
