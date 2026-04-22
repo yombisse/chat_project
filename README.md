@@ -1,78 +1,115 @@
-# Chat Client-Serveur Multi-Versions (C)
 
-Architecture propre et maintenable :
-- Chaque version a son **client.c** et **server.c** dédié
-- Tous partagent un seul **utils.c** / **utils.h**
-- **Makefile unique** pour toutes les versions (utils.o partagé)
-- **README unique**
+```markdown
+# Chat Client-Serveur Multi-Versions en C (Sockets TCP)
 
-## Compilation (résout conflits)
+Projet de Programmation Système (ECU)
 
-La Makefile compile utils.o une fois, puis link séparément pour chaque binaire (pas de doublons main/symbols).
+Ce projet implémente progressivement une application de chat client/serveur en C en respectant une approche **incrémentale par versions**, conformément au cahier de charge.
+
+---
+
+##  Architecture du projet
+
+- Chaque version possède son **client.c** et **server.c** dédiés
+- Toutes les versions partagent un unique **utils.c / utils.h**
+- Un **Makefile unique** compile l'ensemble sans conflits
+- Un **README unique** documente tout le projet
 
 ```
-make all       # Tous : cs_client cs_server v2_client v2_server
+
+chat_project/
+├── Makefile
+├── README.md
+├── utils/
+│   ├── utils.c
+│   └── utils.h
+├── client_serveur/      # Version 1 (mono client)
+│   ├── client.c
+│   └── server.c
+└── version2/            # Version 2 (multi-clients avec select)
+├── client.c
+└── server.c
+
+````
+
+---
+
+## ⚙️ Compilation
+
+Le Makefile compile `utils.o` une seule fois puis le lie à chaque version.
+
+```bash
+make all
 make cs_client
 make cs_server
 make v2_client
 make v2_server
 make clean
 make re
+````
+
+---
+
+##  Utilisation
+
+### 🔹 Version 1 — Chat simple 1:1
+
+**Serveur**
+
+```bash
+./cs_server <port>
+./cs_server 8080
 ```
 
-## Utilisation
+**Client**
 
-### Version Basique (client_serveur) - 1:1 Chat
-
-**Serveur :**
-\`\`\`
-./cs_server <port>
-ex: ./cs_server 8080
-\`\`\`
-
-**Client :**
-\`\`\`
+```bash
 ./cs_client <ip> <port>
-ex: ./cs_client 127.0.0.1 8080
-\`\`\`
+./cs_client 127.0.0.1 8080
+```
 
-### Version 2 (version2) - Améliorée
+---
 
-**Client :**
-\`\`\`
-./v2_client <ip> <port>
-\`\`\`
+### 🔹 Version 2 — Serveur multi-clients (select)
 
-**Serveur :**
-\`\`\`
+**Serveur**
+
+```bash
 ./v2_server <port>
-ex: ./v2_server 8080
-\`\`\` (Multi-clients prêt, boucle à compléter)
+./v2_server 8080
+```
 
-**Commun :**
-- Tapez messages + Entrée
-- `/quit` pour quitter proprement
+**Client**
 
-## Structure du projet
+```bash
+./v2_client <ip> <port>
+```
 
-\`\`\`
-chat_project/
-├── Makefile
-├── README.md
-├── TODO.md
-├── utils/
-│   ├── utils.c     # Shared
-│   └── utils.h     # Shared
-├── client_serveur/
-│   ├── client.c    # → cs_client
-│   └── server.c    # → cs_server
-└── version2/
-    ├── client.c    # → v2_client
-    └── server.c    # → v2_server (multi)
-\`\`\`
+---
 
-## Prérequis
-- GCC
-- Linux/Unix
+## Commandes
 
-Projet prêt ! `make all` pour tester.
+* Envoyer un message : taper le texte + Entrée
+* Quitter proprement : `/quit`
+
+---
+
+## 🛠️ Prérequis
+
+* GCC
+* Linux / Unix
+* Sockets TCP/IP
+
+---
+
+## 🎯 Objectif pédagogique
+
+Ce projet permet de maîtriser :
+
+* Les sockets TCP en C
+* La gestion multi-clients avec `select()`
+* La conception d’une architecture réutilisable
+* La structuration d’un projet système propre et maintenable
+
+```
+
