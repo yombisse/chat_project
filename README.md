@@ -1,74 +1,78 @@
-# Chat Client-Serveur (C)
+# Chat Client-Serveur Multi-Versions (C)
 
-Projet simple de chat client-serveur implémenté en C utilisant les sockets TCP.
+Architecture propre et maintenable :
+- Chaque version a son **client.c** et **server.c** dédié
+- Tous partagent un seul **utils.c** / **utils.h**
+- **Makefile unique** pour toutes les versions (utils.o partagé)
+- **README unique**
 
-## Prérequis
+## Compilation (résout conflits)
 
-- GCC (GNU Compiler Collection)
-- Système Unix-like (Linux/macOS)
+La Makefile compile utils.o une fois, puis link séparément pour chaque binaire (pas de doublons main/symbols).
 
-## Installation / Build
-
-```bash
-make
 ```
-
-Cela compile les fichiers sources et génère les exécutables `server` et `client`.
+make all       # Tous : cs_client cs_server v2_client v2_server
+make cs_client
+make cs_server
+make v2_client
+make v2_server
+make clean
+make re
+```
 
 ## Utilisation
 
-### 1. Lancer le serveur
+### Version Basique (client_serveur) - 1:1 Chat
 
-```bash
-./server <port_number>
-```
+**Serveur :**
+\`\`\`
+./cs_server <port>
+ex: ./cs_server 8080
+\`\`\`
 
-Exemple :
-```bash
-./server 8080
-```
+**Client :**
+\`\`\`
+./cs_client <ip> <port>
+ex: ./cs_client 127.0.0.1 8080
+\`\`\`
 
-Le serveur écoute sur le port spécifié et attend une connexion client.
+### Version 2 (version2) - Améliorée
 
-### 2. Lancer le client (nouvelle fenêtre/terminal)
+**Client :**
+\`\`\`
+./v2_client <ip> <port>
+\`\`\`
 
-```bash
-./client <IP_address> <port_number>
-```
+**Serveur :**
+\`\`\`
+./v2_server <port>
+ex: ./v2_server 8080
+\`\`\` (Multi-clients prêt, boucle à compléter)
 
-Exemple (si serveur local) :
-```bash
-./client 127.0.0.1 8080
-```
-
-- Tapez vos messages et appuyez sur Entrée pour envoyer.
-- Tapez `/quit` pour quitter.
-
-## Fonctionnalités
-
-- Communication bidirectionnelle en temps réel
-- Support d'une connexion client unique (serveur simple)
-- Déconnexion propre avec `/quit`
-
-## Commandes utiles
-
-```bash
-make clean      # Nettoyer les exécutables
-make re         # Recompiler
-```
+**Commun :**
+- Tapez messages + Entrée
+- `/quit` pour quitter proprement
 
 ## Structure du projet
 
-```
+\`\`\`
 chat_project/
 ├── Makefile
-├── client          # Exécutable client (généré)
-├── server          # Exécutable serveur (généré)
-└── client_serveur/
-    ├── client.c
-    ├── server.c
-    ├── utils.c
-    └── utils.h
-```
+├── README.md
+├── TODO.md
+├── utils/
+│   ├── utils.c     # Shared
+│   └── utils.h     # Shared
+├── client_serveur/
+│   ├── client.c    # → cs_client
+│   └── server.c    # → cs_server
+└── version2/
+    ├── client.c    # → v2_client
+    └── server.c    # → v2_server (multi)
+\`\`\`
 
-Projet prêt à l'emploi ! 🚀
+## Prérequis
+- GCC
+- Linux/Unix
+
+Projet prêt ! `make all` pour tester.
